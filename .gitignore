@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Reader data never belongs in this repository
+/reader-profile*.md
+/reading-history.csv
+/book-list.json
+/goodreads_library_export*.csv

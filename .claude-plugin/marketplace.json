@@ -1,0 +1,12 @@
+{
+  "name": "booktender",
+  "description": "Booktender, a personal librarian for Claude",
+  "owner": { "name": "iflamingfox" },
+  "plugins": [
+    {
+      "name": "booktender",
+      "source": "./",
+      "description": "Learns why you read, then finds books for the mood or need you're in right now."
+    }
+  ]
+}
