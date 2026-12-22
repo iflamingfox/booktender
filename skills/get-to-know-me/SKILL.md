@@ -1,6 +1,6 @@
 ---
 name: get-to-know-me
-description: Learn a reader's taste and write their Booktender profile. Use when someone wants Booktender to get to know them, set up or redo their reader profile, answer the reading interview, or add reading history from a Goodreads export, a pasted book list, a photo of a bookshelf or a Kindle screenshot. Also use when they want to correct something in their profile.
+description: Learn a reader's taste and write their Booktender profile. Use when someone wants Booktender to get to know them, set up or redo their reader profile, answer the reading interview, or add reading history from a Goodreads export, a pasted list of books they have read, a photo of a bookshelf or a Kindle screenshot. Also use when they want to correct something in their profile.
 ---
 
 # Get to know me

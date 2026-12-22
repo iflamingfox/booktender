@@ -4,13 +4,15 @@ A personal librarian for Claude. It learns why you read, then finds books for th
 
 Most recommendations start from what you read last. Booktender starts from what you want a book to do for you today, and from a profile of your taste that you can read, correct and keep.
 
-> **Early version.** Two skills work today: getting to know you, and finding your next book. Checking a recommendation list against your profile, managing your book list and a visual page come next.
+> **Early version.** Three skills work today: getting to know you, finding your next book, and judging someone else's list. Managing your book list and a visual page come next.
 
 ## What it does
 
 **Get to know me.** Give it a Goodreads export, a pasted list, a photo of your shelves or a Kindle screenshot. It drafts a profile of why you read, then offers a short interview: skip it, pick from suggested answers, or answer in your own words. You do this once.
 
 **Find my next book.** Say what you need, such as "something funny and kind about people who are good at their jobs". It comes back with five books you haven't read, and searches well past the bestsellers: book blogs, small presses, translation prizes, independent bookshops. Each pick says why it suits you, and where it might miss.
+
+**Evaluate a list.** Share a "best of" list as a link, text or photo. Every book gets a verdict (You'll like this, Maybe, Probably not or Can't tell) and a reason tied to your profile. It looks each book up first, and sets aside the ones you already know. See [an example](examples/evaluated-list.md).
 
 Tell it "save that one", "not interested" or "didn't like it" and it remembers.
 
