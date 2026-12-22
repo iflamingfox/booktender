@@ -2,7 +2,7 @@ import csv, json, os, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMPORT = os.path.join(ROOT, "skills/get-to-know-me/scripts/import_library.py")
-SHELF = os.path.join(ROOT, "skills/find-my-next-book/scripts/shelf.py")
+SHELF = os.path.join(ROOT, "skills/keep-my-list/scripts/shelf.py")
 EXPORT = os.path.join(ROOT, "examples/goodreads_library_export.csv")
 
 
@@ -81,6 +81,44 @@ class Scripts(unittest.TestCase):
         run(SHELF, "record", self.folder, "Emma | Jane Austen", "liked", ok=False)
         with open(path) as f:
             self.assertEqual(f.read(), "{oops")
+
+    def sync(self, *taps):
+        path = os.path.join(self.dir.name, "taps.json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("\n".join(json.dumps(t) for t in taps))
+        return run(SHELF, "sync", self.folder, path)
+
+    def test_page_taps_reach_the_list_once(self):
+        tap = {"id": "t1", "version": 1, "data": {"title": "Stoner", "author": "John Williams", "action": "save-for-later",
+               "at": "2026-12-21T10:00:00.000Z", "need": "quiet", "about": "A professor's life", "lenses": ["Small life"]}}
+        self.assertIn("Safe to delete from the page: t1", self.sync(tap))
+        self.assertIn("Already had", self.sync(tap))
+        book, = self.books()
+        self.assertEqual((book["status"], len(book["events"]), book["lenses"]), ("save-for-later", 1, ["Small life"]))
+
+    def test_the_latest_decision_wins_across_page_and_chat(self):
+        run(SHELF, "record", self.folder, "Stoner | John Williams", "liked", "--why", "quiet")
+        out = self.sync({"id": "old", "data": {"title": "Stoner", "author": "John Williams", "action": "not-interested",
+                                               "at": "2020-01-01T00:00:00Z"}})
+        self.assertIn("A later decision stands: liked", out)
+        self.assertEqual(self.books()[0]["status"], "liked")
+
+    def test_notes_do_not_move_a_book(self):
+        run(SHELF, "record", self.folder, "Emma | Jane Austen", "save-for-later")
+        run(SHELF, "record", self.folder, "Emma | Jane Austen", "note", "--note", "Ask my sister")
+        self.assertEqual(self.books()[0]["status"], "save-for-later")
+        self.assertIn("Ask my sister", run(SHELF, "list", self.folder, "save-for-later"))
+
+    def test_export_for_page_and_remembered_address(self):
+        run(SHELF, "page", self.folder, "https://claude.ai/artifact/x")
+        for i in range(3):
+            run(SHELF, "record", self.folder, f"Book number {'abc'[i] * 5} | Writer", "save-for-later")
+        run(SHELF, "record", self.folder, "Skipped | Somebody", "not-today")
+        out = os.path.join(self.dir.name, "out")
+        run(SHELF, "export", self.folder, out)
+        with open(os.path.join(out, "shelf-1.json"), encoding="utf-8") as f:
+            self.assertEqual(len(json.load(f)["books"]), 3)
+        self.assertIn("artifact/x", run(SHELF, "page", self.folder))
 
 
 if __name__ == "__main__":

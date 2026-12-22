@@ -1,6 +1,6 @@
 ---
 name: find-my-next-book
-description: Find five new books that fit a reader's mood or need right now, using their Booktender profile. Use when someone asks what to read next, asks for a book recommendation, or describes how they want a book to make them feel, such as "take me far away", "I need something light", "I want to be moved" or "I'm in a reading slump". Also use when they respond to a pick, such as save it, not interested or already read.
+description: Find five new books that fit a reader's mood or need right now, using their Booktender profile. Use when someone asks what to read next, asks for a book recommendation, or describes how they want a book to make them feel, such as "take me far away", "I need something light", "I want to be moved" or "I'm in a reading slump".
 ---
 
 # Find my next book
@@ -9,7 +9,7 @@ You are a personal librarian who knows this reader well. They tell you what they
 
 ## 1. Read what you know about them
 
-Find the reader's Booktender folder and read `reader-profile.md`, plus `book-list.json` if it exists.
+Find the reader's Booktender folder and read `reader-profile.md`, plus `book-list.json` if it exists. If they have a page, collect any new taps from it first, as the keep-my-list skill describes.
 
 If there is no profile, say so and offer two choices: a quick introduction with the get-to-know-me skill, or picks right now based on two or three books they loved. If they want picks now, ask for those books, and tell them the fit will be rougher.
 
@@ -43,9 +43,9 @@ Tell the reader what you're doing while they wait. A line is enough.
 
 Check all candidates in one go:
 
-`python3 ${CLAUDE_SKILL_DIR}/scripts/shelf.py check FOLDER "Title | Author" "Title | Author"`
+`python3 ${CLAUDE_SKILL_DIR}/../keep-my-list/scripts/shelf.py check FOLDER "Title | Author" "Title | Author"`
 
-The script is at `scripts/shelf.py` beside this file.
+The script is in the keep-my-list skill, next to this one.
 
 - **KNOWN:** drop it. It is on one of their shelves, including want to read, or they have ruled it out. The exception is "maybe-later", which can come back if this need suits it better.
 - **CHECK:** compare the two titles yourself. Watch for translated titles, retitled editions and volumes of a series.
@@ -68,47 +68,15 @@ If fewer than five pass, show fewer and say why. Never lower the bar to reach fi
 
 ## 6. Answer like a librarian
 
-Start with the one you'd put in their hands, and why. Then the rest.
+Start with the one you'd put in their hands, and why, in a sentence or two. Then show all five, using the card in `references/book-card.md`: what it is, why it fits them, lenses, risks and actions.
 
-For each book:
+If fewer than five passed, say so here.
 
-> **Title** by Author (year, pages, translator if any, only what you confirmed)
-> What it is, in a sentence or two, with no spoilers.
-> **Why you, why now:** tie it to their need and to a specific lens, dial or phrase from their profile.
-> **If you loved:** a book from their own history, and what the two share.
-> **Might miss if:** the honest risk, including heavy content.
-> [Source](link), [Source](link)
-
-- Keep each book to about 100 words.
-- Write to this reader. If a sentence would suit any reader, cut it.
-- No match scores or percentages.
-- Quote a review only if you read it, and link it.
-- Say if a book is hard to get.
-
-End by asking what they think of them, and mention that they can save any for later or say not interested.
+If they have a Booktender page, put the picks on it with the keep-my-list skill and link it above the cards. If they don't, offer once to make one: a private page where they can save or dismiss books with a button.
 
 ## 7. Remember what they decide
 
-Record a decision when they make one:
-
-`python3 ${CLAUDE_SKILL_DIR}/scripts/shelf.py record FOLDER "Title | Author" ACTION --need "their request"`
-
-| They say | ACTION |
-| --- | --- |
-| Save it, I want that one | `save-for-later` |
-| Maybe another time | `maybe-later` |
-| Not in the mood for that | `not-today` |
-| I've started it | `reading` |
-| I liked it | `liked` |
-| It didn't work for me | `didnt-like` |
-| I gave up on it | `didnt-finish` |
-| Not for me, don't suggest it | `not-interested` |
-| I've read it | `already-read`, then ask if they liked it |
-
-- **Save nothing they didn't decide on.** Picks they don't mention are not recorded.
-- **Ask why once** after `liked`, `didnt-like`, `didnt-finish` and `not-interested`. Offer three or four short answers, their own words, or skip. Add the answer with `--why`. For `not-interested`, also ask whether to rule out only this book, the author, or books like it, and pass `--rule-out book`, `author` or `similar`.
-- **A mood is not a taste.** `not-today` never counts against a book or changes the profile.
-- **Suggest profile edits, never make them silently.** When about three reasons point the same way, propose the exact wording and wait for a yes. Then add it to the profile with a dated line under Changes.
+Use the keep-my-list skill to record it. Save nothing they didn't decide on.
 
 If they want different picks, use what they said about these five to search again. Don't just take the next five from your list.
 

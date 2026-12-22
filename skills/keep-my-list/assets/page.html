@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Booktender</title>
+<meta name="claude:search" content="A private reading page with three views: book picks with reasons and risks, a to-read list with search and filters, and a written reader profile. Buttons save, park or dismiss each book. Cherry red and white, with typographic book covers standing on a shelf. Also known as a reading list, book tracker or TBR.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0d12);--ink:light-dark(#2a1018,#f8e9ec);--soft:light-dark(#6f4c57,#c9a4ae);--line:light-dark(#ecd9de,#46242e);--tint:light-dark(#fdf1f3,#28131a);--bar:light-dark(#8e1234,#5f0c23);--on:#fff;--act:light-dark(#8e1234,#ff9db2);--onact:light-dark(#fff,#2a0a13);--mark:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--bar);color:var(--on)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:14px}
+.name{font:400 22px/1 "Young Serif",Georgia,serif}
+nav{display:flex;gap:4px}
+nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-bottom:3px solid transparent;font-weight:500}
+nav a[aria-current]{border-color:var(--mark)}
+.hero{padding-block:clamp(20px,4vw,44px) 0}
+.hero h1{font-size:clamp(30px,5vw,48px);max-width:24ch}
+.hero p{margin-top:12px;max-width:60ch;opacity:.9}
+.shelf{display:flex;align-items:flex-end;gap:clamp(10px,1.8vw,20px);overflow-x:auto;padding:28px 4px 0;margin-top:8px;scrollbar-width:thin}
+.shelf a{flex:0 0 clamp(108px,16.5vw,172px);text-decoration:none}
+.shelf a:nth-child(3n+2) .cover{aspect-ratio:2/2.8}.shelf a:nth-child(4n+3) .cover{aspect-ratio:2/3.2}
+.board{height:14px;background:color-mix(in srgb,var(--bar),#000 38%)}
+.cover{aspect-ratio:2/3;background:var(--c);color:var(--t);padding:14px 10px 12px 17px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-radius:2px 4px 4px 2px;box-shadow:inset 7px 0 0 rgb(0 0 0/.16)}
+.cover b{font:400 clamp(14px,1.75vw,20px)/1.1 "Young Serif",Georgia,serif;position:relative;z-index:1;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cover i{font:500 13px/1.2 Figtree,sans-serif;position:relative;z-index:1}
+.cover::after{content:"";position:absolute;background:var(--a)}
+.m0::after{width:70%;aspect-ratio:1;border-radius:50%;right:-18%;bottom:16%}
+.m1::after{left:0;right:0;height:26%;bottom:20%;clip-path:polygon(0 60%,30% 10%,55% 55%,78% 20%,100% 70%,100% 100%,0 100%)}
+.m2::after{width:46%;height:42%;right:12%;bottom:17%;border-radius:99px 99px 0 0}
+.m3::after{left:0;right:0;height:22%;bottom:22%;background:repeating-linear-gradient(0deg,var(--a) 0 5px,transparent 5px 12px)}
+main{padding-block:clamp(24px,4vw,48px) 96px}
+.note{background:var(--tint);padding:14px 18px;border-radius:8px;margin-bottom:24px}
+.group{font-size:28px;margin:40px 0 4px}.group:first-child{margin-top:0}
+.book{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 28px;padding-block:32px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.book>.cover b{font-size:16px}
+.book h2{font-size:clamp(24px,3vw,30px)}
+.by{color:var(--soft);margin-top:4px}
+dl{margin:16px 0 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px 16px;max-width:760px}
+dt{font-weight:700}dd{margin:0}
+.lens{display:flex;flex-wrap:wrap;gap:6px}
+.lens span{background:var(--tint);padding:3px 12px;border-radius:99px;font-size:15px}
+.src a,.link{color:var(--act)}
+.src{font-size:15px;margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.b{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:transparent;border-radius:8px;font-weight:600}
+.b:hover{border-color:var(--act)}
+.b.go{background:var(--act);color:var(--onact);border-color:var(--act)}
+.b[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act)}
+.state{margin-top:14px;color:var(--soft);font-size:15px}
+.state b{color:var(--ink)}
+.state button{background:none;border:0;padding:10px 6px;text-decoration:underline;color:var(--act)}
+.why{background:var(--tint);border-radius:10px;padding:18px;margin-top:14px;max-width:760px}
+.why h3{font-size:20px}
+.why .acts{margin-top:12px}.why .b{background:var(--bg)}.why .b[aria-pressed=true],.why .b.go{background:var(--act)}
+.why label{display:block;font-weight:600;margin-top:14px}
+textarea,input[type=search]{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;padding:0}
+fieldset label,.why fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 18px 0 0;font-weight:500}
+input[type=radio]{width:20px;height:20px;accent-color:var(--act)}
+.tools{display:grid;gap:12px;margin-bottom:8px}
+.tools .acts{margin:0}.tools input{max-width:480px;margin-top:-6px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding-block:22px;border-bottom:1px solid var(--line)}
+.row .cover b{font-size:13px;-webkit-line-clamp:4;line-height:1.05}.row .cover i{display:none}
+.row h2{font-size:21px}
+.row p{max-width:70ch}
+.row .fit{margin-top:6px}
+.quiet{color:var(--soft);font-size:15px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--act)}
+details .acts{margin-top:4px}
+.empty{padding:32px 0;max-width:56ch}.empty h2{font-size:28px;margin-bottom:10px}
+.portrait{font-size:19px;line-height:1.65;max-width:66ch;display:grid;gap:18px}
+.sec{margin-top:56px}.sec>h2{font-size:32px;margin-bottom:18px}
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 40px}
+.lenses h3{font-size:22px;margin-bottom:8px}
+.lenses .quiet{margin-top:8px}
+.dial{display:grid;grid-template-columns:200px minmax(0,1fr) 90px;gap:4px 20px;padding-block:12px;border-top:1px solid var(--line)}
+.dial b{font-weight:700}
+.plain{padding-left:20px;margin:0;display:grid;gap:8px;max-width:66ch}
+blockquote{margin:0;font:400 20px/1.4 "Young Serif",Georgia,serif}
+.quotes{display:grid;gap:18px;max-width:60ch}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#toast button{background:none;border:0;min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
+@media(max-width:600px){.book{grid-template-columns:minmax(0,1fr)}.book>.cover{width:112px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}.dial{grid-template-columns:minmax(0,1fr)}.shelf{margin-inline:-16px;padding-inline:16px}.acts .b{flex:1 1 auto}}
+@media(prefers-reduced-motion:no-preference){.shelf .cover{transition:translate .18s}.shelf a:hover .cover{translate:0 -8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="name">Booktender</div>
+      <nav aria-label="Views"><a href="#picks">Picks</a><a href="#list">My list</a><a href="#me">About me</a></nav></div>
+    <div class="hero" id="hero"><h1>Opening your books</h1></div>
+  </div>
+  <div class="board" id="board" hidden></div>
+</header>
+<main class="wrap">
+  <p class="note" id="note" role="status" hidden></p>
+  <section id="v-picks"></section>
+  <section id="v-list" hidden>
+    <div class="tools"><div class="acts" id="filters"></div>
+      <label for="find">Search by title, author, mood or note</label><input type="search" id="find"></div>
+    <div id="rows"></div>
+  </section>
+  <section id="v-me" hidden></section>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script>
+{
+// Data: state/picks, state/profile and shelf/* are written by Claude from the reader's files.
+// This page writes only taps/* (book decisions) and asks/* (profile corrections); Claude collects them.
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const arr = v => Array.isArray(v) ? v : [];
+const LABEL = {"save-for-later": "Save for later", "maybe-later": "Maybe later", "not-today": "Not today", "not-interested": "Not interested", "already-read": "Already read", reading: "Reading it", liked: "Liked it", "didnt-like": "Didn't like it", "didnt-finish": "Didn't finish", note: "Add a note"};
+const DONE = {"save-for-later": "Saved for later", "maybe-later": "Parked for another time", "not-today": "Not today", "not-interested": "Not interested", "already-read": "Already read", reading: "Reading now", liked: "Liked it", "didnt-like": "Didn't like it", "didnt-finish": "Didn't finish", note: "Note only"};
+const WHY = {
+  liked: ["The voice", "The people in it", "What it made me think about", "Right book, right time"],
+  "didnt-like": ["Too heavy", "Too thin", "Didn't like the writing", "Wrong time for it"],
+  "didnt-finish": ["Too slow", "Too heavy", "Didn't like the writing", "Wrong time for it"],
+  "not-interested": ["Not my kind of subject", "Sounds too heavy", "Sounds thin", "Something about it puts me off"]};
+const MAIN = ["save-for-later", "maybe-later", "not-today", "not-interested", "already-read"];
+const MORE = ["reading", "liked", "didnt-like", "didnt-finish", "note"];
+const FILTERS = [["To read", ["save-for-later"]], ["Reading", ["reading"]], ["Maybe later", ["maybe-later"]], ["Read", ["liked", "didnt-like", "didnt-finish", "already-read"]], ["Not interested", ["not-interested"]], ["All", null]];
+const VERDICTS = ["You'll like this", "Maybe", "Probably not", "Can't tell", "You already know"];
+const COLORS = [["#f4b6c2", "#5b0f22", "#e4687f"], ["#14555a", "#e9f6f1", "#f3a953"], ["#ffd23f", "#3a1a05", "#e4572e"], ["#25315e", "#f3ecff", "#ec6a8c"], ["#e4572e", "#fff4e6", "#7c1c14"], ["#cfe3d4", "#143d2b", "#4c9f70"], ["#f7eee3", "#5b0f22", "#c2183f"], ["#5c3a63", "#fdeef4", "#ffd23f"]];
+
+let db = null, picks = null, profile = null, shelves = [], taps = [], loaded = {}, filter = 0, panel = null, lastTap = null, timer;
+let queue = Promise.resolve();
+const plain = s => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const key = b => plain(b.title) + "|" + plain(b.author).split(" ").pop();
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const time = t => Date.parse(t) || 0;
+
+const cover = (b, n) => { const h = hash(key(b)), c = COLORS[(n ?? h) % COLORS.length];
+  return `<div class="cover m${h % 4}" aria-hidden="true" style="--c:${c[0]};--t:${c[1]};--a:${c[2]}"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></div>`; };
+
+function known() {            // Claude's copy, with taps it hasn't collected yet on top
+  const map = new Map();
+  for (const s of shelves) for (const b of arr(s.books)) map.set(key(b), {...b, notes: arr(b.notes)});
+  for (const t of [...taps].sort((a, b) => time(a.at) - time(b.at))) {
+    const old = map.get(key(t)) || {title: t.title, author: t.author, notes: []}, b = {...old, tap: t.id, tapAction: t.action};
+    for (const f of ["about", "fit", "lenses", "need", "why"]) if (t[f] && String(t[f]).length) b[f] = t[f];
+    if (t.note) b.notes = [...old.notes, t.note];
+    if (t.action !== "note" && (t.action !== "not-today" || !old.status)) { if (time(t.at) >= time(old.updated)) b.status = t.action; }
+    b.status ||= "note"; b.updated = time(t.at) > time(old.updated) ? t.at : old.updated;
+    b.today = t.action === "not-today";
+    map.set(key(t), b);
+  }
+  return map;
+}
+
+function button(b, a, cls = "") { return `<button type="button" class="b ${cls}" data-act="${a}" aria-pressed="${b?.status === a && a !== "note"}">${LABEL[a]}</button>`; }
+
+function whyPanel(k) {
+  if (panel?.key !== k) return "";
+  const a = panel.action;
+  if (a === "note") return `<div class="why"><label for="txt">Your note</label><textarea id="txt" rows="3"></textarea><div class="acts"><button type="button" class="b go" data-why="save">Save note</button><button type="button" class="b" data-why="skip">Cancel</button></div></div>`;
+  if (a === "already-read") return `<div class="why"><h3>Did you like it?</h3><div class="acts">${button(null, "liked")}${button(null, "didnt-like")}<button type="button" class="b" data-why="skip">Skip</button></div></div>`;
+  return `<div class="why"><h3>Why? It helps me choose better.</h3><div class="acts">${WHY[a].map(w => `<button type="button" class="b" data-pick="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join("")}</div>
+    <label for="txt">Or in your own words</label><textarea id="txt" rows="2"></textarea>
+    ${a === "not-interested" ? `<fieldset><legend>Leave out</legend>${[["book", "Just this book"], ["author", "This author"], ["similar", "Books like it"]].map(([v, l], i) => `<label><input type="radio" name="rule" value="${v}"${i ? "" : " checked"}>${l}</label>`).join("")}</fieldset>` : ""}
+    <div class="acts"><button type="button" class="b go" data-why="save">Save reason</button><button type="button" class="b" data-why="skip">Skip</button></div></div>`;
+}
+
+function status(s) {
+  if (!s) return "";
+  const label = s.today ? "Not today" : DONE[s.status];
+  return `<p class="state"><b>${esc(label || "")}</b>${s.why && !s.today ? ". " + esc(s.why) : ""}${s.tap ? ` <button type="button" data-undo="${esc(s.tap)}">Undo</button>` : ""}</p>` + s.notes.map(n => `<p class="quiet">Note: ${esc(n)}</p>`).join("");
+}
+
+function actions(s, inList) {
+  const first = inList ? (s.status === "save-for-later" || s.status === "maybe-later" ? ["reading", "already-read"] : s.status === "reading" ? ["liked", "didnt-like", "didnt-finish"] : []) : MAIN;
+  const rest = [...MAIN, ...MORE].filter(a => !first.includes(a) && !(inList && a === "not-today"));
+  return `${first.length ? `<div class="acts">${first.map(a => button(s, a, a === "save-for-later" && !s ? "go" : "")).join("")}</div>` : ""}<details><summary>${first.length ? "More actions" : "Change"}</summary><div class="acts">${rest.map(a => button(s, a)).join("")}</div></details>`;
+}
+
+const lensRow = b => arr(b.lenses).map(l => `<span>${esc(l)}</span>`).join("");
+function bookCard(b, s, n) {
+  const k = key(b), no = /not/i.test(b.verdict || "");
+  const part = (name, html) => html ? `<dt>${name}</dt><dd>${html}</dd>` : "";
+  const links = arr(b.links).filter(l => /^https:\/\//.test(l?.url)).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || new URL(l.url).hostname)}</a>`).join(", ");
+  return `${cover(b, n)}<div><h2>${esc(b.title)}</h2><p class="by">${esc([b.author, b.meta].filter(Boolean).join(". "))}</p>
+    <dl>${part("What it is", esc(b.about))}${part(no ? "Why it doesn't fit" : "Why it fits you", esc(b.fit))}${part("Lenses", lensRow(b) && `<div class="lens">${lensRow(b)}</div>`)}${part("Risks", esc(b.risks))}</dl>
+    ${links ? `<p class="src">Read about it: ${links}</p>` : ""}${status(s)}${actions(s)}${whyPanel(k)}</div>`;
+}
+function listRow(s) {
+  return `${cover(s)}<div><h2>${esc(s.title)}</h2><p class="by">${esc(s.author)}</p>${s.about ? `<p class="fit">${esc(s.about)}</p>` : ""}${s.need ? `<p class="quiet">You asked for: ${esc(s.need)}</p>` : ""}${status(s)}${actions(s, true)}${whyPanel(key(s))}</div>`;
+}
+
+// Replace only what changed, and never a card someone is typing in or has opened.
+function paint(box, items) {
+  const old = new Map([...box.children].filter(e => e.dataset.k).map(e => [e.dataset.k, e]));
+  const next = items.map(([k, cls, html]) => {
+    let e = old.get(k);
+    if (e && e._h !== html && e.contains(document.activeElement) && document.activeElement.matches("textarea")) return e;
+    if (!e || e._h !== html) {
+      const open = e?.querySelector("details")?.open;
+      const f = document.createElement(cls === "group" ? "h2" : "article");
+      f.className = cls; f.dataset.k = k; f.innerHTML = html; f._h = html;
+      if (cls === "book") f.id = "book-" + hash(k);
+      if (open && f.querySelector("details")) f.querySelector("details").open = true;
+      e = f;
+    }
+    return e;
+  });
+  if (next.length !== box.children.length || next.some((e, i) => box.children[i] !== e)) box.replaceChildren(...next);
+}
+
+const view = () => ({"#list": "list", "#me": "me"})[location.hash] || "picks";
+function hero(h, p, books) {
+  const html = `<h1>${esc(h)}</h1>${p ? `<p>${esc(p)}</p>` : ""}${books?.length ? `<div class="shelf">${books.map((b, i) => `<a href="#picks" data-go="${hash(key(b))}" aria-label="${esc(b.title)}">${cover(b, i)}</a>`).join("")}</div>` : `<div style="height:clamp(20px,4vw,40px)"></div>`}`;
+  if ($("hero")._h !== html) { $("hero").innerHTML = html; $("hero")._h = html; }
+  $("board").hidden = !books?.length;
+}
+const blank = (h, t) => [["empty", "empty", `<h2>${h}</h2><p>${t}</p>`]];
+
+function draw() {
+  const v = view(), map = known();
+  for (const n of ["picks", "list", "me"]) $("v-" + n).hidden = n !== v;
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (v === "picks") {
+    const books = arr(picks?.books), isList = picks?.kind === "list";
+    if (!books.length) {
+      hero("What are you in the mood for?", "");
+      paint($("v-picks"), loaded.picks ? blank("No picks yet", "Tell Claude what you need, such as “something funny and kind”. Your five books will stand here.") : []);
+    } else {
+      hero(picks.request || "Your picks", picks.intro, books);
+      const out = [], place = new Map(books.map((b, i) => [b, i]));
+      if (isList) for (const g of [...VERDICTS, ""]) {
+        const some = books.filter(b => (VERDICTS.includes(b.verdict) ? b.verdict : "") === g);
+        if (some.length) out.push(["g-" + g, "group", esc(g || "Also on the list")], ...some.map(b => [key(b), "book", bookCard(b, map.get(key(b)), place.get(b))]));
+      } else out.push(...books.map((b, i) => [key(b), "book", bookCard(b, map.get(key(b)), i)]));
+      paint($("v-picks"), out);
+    }
+  } else if (v === "list") {
+    const all = [...map.values()].filter(b => b.status !== "not-today").sort((a, b) => time(b.updated) - time(a.updated));
+    const inF = (b, i) => !FILTERS[i][1] || FILTERS[i][1].includes(b.status), q = plain($("find").value);
+    const n = all.filter(b => inF(b, 0)).length;
+    hero(n ? `${n} ${n === 1 ? "book" : "books"} waiting for you` : "Your list", "");
+    const fh = FILTERS.map(([l], i) => `<button type="button" class="b" data-filter="${i}" aria-pressed="${i === filter}">${l} ${all.filter(b => inF(b, i)).length}</button>`).join("");
+    if ($("filters")._h !== fh) { const at = document.activeElement?.dataset?.filter; $("filters").innerHTML = $("filters")._h = fh; if (at) $("filters").children[at].focus(); }
+    const some = all.filter(b => inF(b, filter) && (!q || plain([b.title, b.author, b.need, b.why, b.about, ...arr(b.lenses), ...b.notes].join(" ")).includes(q)));
+    paint($("rows"), some.length ? some.map(b => [key(b), "row", listRow(b)]) : !loaded.shelf ? [] : blank(q ? "Nothing matches that" : "Nothing here yet", q ? "Try a shorter word, or choose All." : "Only books you choose are kept. Save one from your picks and it appears here."));
+  } else {
+    hero(profile?.headline || "How you read", "");
+    drawMe();
+  }
+}
+
+function drawMe() {
+  if (!profile) return paint($("v-me"), loaded.profile ? blank("We haven't met yet", "Tell Claude “Get to know me as a reader” and share your reading history.") : []);
+  const p = profile, sec = (h, body) => body ? `<div class="sec"><h2>${h}</h2>${body}</div>` : "";
+  const list = (h, xs) => arr(xs).length ? `<p class="quiet">${h}: ${arr(xs).map(esc).join(", ")}</p>` : "";
+  const html = `<div class="portrait">${arr(p.portrait).map(t => `<p>${esc(t)}</p>`).join("")}</div>
+    ${sec("Why you reach for a book", arr(p.lenses).length && `<div class="lenses">${p.lenses.map(l => `<div><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p>${list("Loved", l.loved)}${list("Fell short", l.missed)}</div>`).join("")}</div>`)}
+    ${sec("How a book has to feel", arr(p.dials).length && p.dials.map(d => `<div class="dial"><b>${esc(d.name)}</b><span>${esc(d.setting)}</span><span class="quiet">${esc(d.firm)}</span></div>`).join(""))}
+    ${sec("What you might need", arr(p.moods).length && p.moods.map(m => `<div class="dial"><b>${esc(m.name)}</b><span>${esc(m.lenses)}</span></div>`).join(""))}
+    ${sec("In your words", arr(p.words).length && `<div class="quotes">${p.words.map(w => `<blockquote>“${esc(w)}”</blockquote>`).join("")}</div>`)}
+    ${sec("Never suggest", arr(p.nos).length && `<ul class="plain">${p.nos.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`)}
+    <div class="sec"><h2>Did I get something wrong?</h2><label for="ask">Tell me, and Claude will suggest a change next time you talk. Nothing changes without your yes.</label><textarea id="ask" rows="3"></textarea><div class="acts"><button type="button" class="b go" id="send">Save for Claude</button></div></div>`;
+  if ($("v-me")._h === html || $("ask")?.value) return;
+  $("v-me").innerHTML = html; $("v-me")._h = html;
+}
+
+function tell(t, undo) { $("toast").firstChild.textContent = t; $("toast").lastChild.hidden = !undo; $("toast").hidden = false; clearTimeout(timer); timer = setTimeout(() => $("toast").hidden = true, 8000); }
+function save(job, ok, undo) {
+  if (!db) return tell("Saving isn't available here. Tell Claude instead, and it will remember.");
+  queue = queue.then(job).then(() => ok && tell(ok, undo), e => tell(e?.code === "quota_exceeded" ? "The page is full. Ask Claude to collect your taps." : "That didn't save. Try again, or tell Claude."));
+}
+const source = k => arr(picks?.books).find(b => key(b) === k) || known().get(k);
+function decide(k, action, extra = {}) {
+  const b = source(k); if (!b || !db) return save();
+  const ref = db.collection("taps").doc(), inPicks = arr(picks?.books).includes(b);
+  const tap = {title: b.title, author: b.author || "", action, at: new Date().toISOString(), ...extra};
+  if (action === "not-interested") tap.rule_out = "book";
+  const need = inPicks ? picks.request : b.need;
+  if (need) tap.need = need;
+  if (inPicks) for (const f of ["about", "fit", "lenses"]) if (b[f]) tap[f] = b[f];
+  lastTap = {ref, tap};
+  save(() => ref.set(tap), action === "note" ? "Note saved" : `${DONE[action]}: ${b.title}`, true);
+}
+function addWhy(more) {
+  const {ref, tap} = lastTap; Object.assign(tap, more);
+  save(() => ref.set(tap), "Thanks, I'll remember that", false);
+}
+function undo(id) { panel = null; save(() => db.collection("taps").doc(id).delete(), "Undone"); draw(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  const card = t.closest("[data-k]"), k = card?.dataset.k, d = t.dataset;
+  if (d.go) { e.preventDefault(); const el = $("book-" + d.go); el?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); }
+  else if (d.act) {
+    if (d.act !== "note") decide(k, d.act);
+    panel = db && (WHY[d.act] || d.act === "note" || d.act === "already-read") ? {key: k, action: d.act} : null;
+    draw(); if (d.act === "note") $("txt")?.focus();
+  }
+  else if (d.pick) { const on = t.getAttribute("aria-pressed") !== "true"; card.querySelectorAll("[data-pick]").forEach(x => x.setAttribute("aria-pressed", x === t && on)); }
+  else if (d.why) {
+    const text = $("txt")?.value.trim(), chosen = card.querySelector("[data-pick][aria-pressed=true]")?.dataset.pick, rule = card.querySelector("[name=rule]:checked")?.value, a = panel.action;
+    if (d.why === "save" && a === "note" && !text) return $("txt").focus();
+    panel = null; t.focus();
+    if (d.why === "save") a === "note" ? decide(k, "note", {note: text}) : addWhy({...(chosen || text ? {why: [chosen, text].filter(Boolean).join(". ")} : {}), ...(rule ? {rule_out: rule} : {})});
+    draw();
+  }
+  else if (d.undo) undo(d.undo);
+  else if (d.filter) { filter = +d.filter; draw(); }
+  else if (t.id === "send") { const box = $("ask"), text = box.value.trim(); if (!text) return box.focus(); save(async () => { await db.collection("asks").add({text, at: new Date().toISOString()}); box.value = ""; }, "Saved. Claude will bring it up next time."); }
+  else if (t.parentNode === $("toast")) { $("toast").hidden = true; if (lastTap) undo(lastTap.ref.id); }
+});
+$("find").addEventListener("input", draw);
+addEventListener("hashchange", () => { panel = null; draw(); scrollTo(0, 0); });
+addEventListener("claude:export", e => e.detail.setRows("#rows", [...known().values()].map(b => ({Title: b.title, Author: b.author, Status: DONE[b.status], Why: b.why || "", "Asked for": b.need || "", Notes: b.notes.join("; ")}))));
+
+function warn(t) { $("note").textContent = t; $("note").hidden = !t; }
+draw();
+{
+  const slow = setTimeout(() => warn("Your books are taking a while to load. They'll appear here as soon as they arrive."), 10000);
+  const fail = () => { clearTimeout(slow); warn("Your books can't be reached right now. Ask Claude, who has them in your folder."); };
+  const seen = (name, snap) => { if (!snap.metadata.fromCache) { loaded[name] = true; if (loaded.picks && loaded.shelf) { clearTimeout(slow); warn(""); } } draw(); };
+  const start = window.claude?.use ? window.claude.use("db") : Promise.resolve(null);
+  start.then(d => {
+    if (!d) return fail();
+    db = d;
+    db.doc("state/picks").onSnapshot(s => { picks = s.exists ? s.data() : null; seen("picks", s); }, fail);
+    db.doc("state/profile").onSnapshot(s => { profile = s.exists ? s.data() : null; seen("profile", s); }, fail);
+    db.collection("shelf").onSnapshot(s => { shelves = s.docs.map(x => x.data()); seen("shelf", s); }, fail);
+    db.collection("taps").onSnapshot(s => { taps = s.docs.map(x => ({...x.data(), id: x.id})); seen("taps", s); }, fail);
+  }, fail);
+}
+}
+</script>
+</body>
+</html>

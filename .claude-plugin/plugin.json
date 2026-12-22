@@ -1,7 +1,7 @@
 {
   "name": "booktender",
   "displayName": "Booktender",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A personal librarian. It learns why you read, then finds books for the mood or need you're in right now.",
   "author": { "name": "iflamingfox", "url": "https://github.com/iflamingfox" },
   "repository": "https://github.com/iflamingfox/booktender",

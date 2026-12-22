@@ -31,9 +31,9 @@ If they mention a mood or need, judge the books for that. Otherwise judge for th
 
 Check the whole list in one go:
 
-`python3 ${CLAUDE_SKILL_DIR}/../find-my-next-book/scripts/shelf.py check FOLDER "Title | Author" "Title | Author"`
+`python3 ${CLAUDE_SKILL_DIR}/../keep-my-list/scripts/shelf.py check FOLDER "Title | Author" "Title | Author"`
 
-The script is in the find-my-next-book skill, next to this one. If you can't run it, read the files and compare by hand.
+The script is in the keep-my-list skill, next to this one. If you can't run it, read the files and compare by hand.
 
 - **KNOWN:** don't judge it again. Report it as read, saved or ruled out. Two exceptions still get a verdict, with their status noted: "to-read", because they haven't decided whether it deserves the time, and "maybe-later", when they gave you a need.
 - **CHECK:** compare the two titles yourself.
@@ -69,34 +69,19 @@ Then compare the book with their hard no's first, the firm dials next, and the l
 
 Start with the count and the one to read first, in a sentence or two: "I checked 18 of the 20. Start with X."
 
-Then group by verdict, best match first:
+Then group by verdict, best match first, in this order: **You'll like this**, **Maybe**, **Probably not**, **Can't tell**, **You already know**.
 
-> **You'll like this**
-> **Title** by Author. What it is, in a phrase. Why it fits, tied to a specific lens, dial or phrase from their profile. The book they loved that it resembles. Any risk. [Source](link)
->
-> **Maybe**
-> **Title** by Author. Why it fits, and what could spoil it. [Source](link)
->
-> **Probably not**
-> **Title** by Author. The specific conflict, in one line. [Source](link)
->
-> **Can't tell**
-> **Title** by Author. What is missing.
->
-> **You already know**
-> **Title** (read, saved or ruled out)
+Show every book you judged with the card in `../find-my-next-book/references/book-card.md`: what it is, why it does or doesn't fit, lenses, risks and actions. Number them in one run through all the groups. Keep the cards full for the first two groups and to one sentence a part for **Probably not**. For **Can't tell**, say what is missing. For **You already know**, list the titles with where they stand.
 
-- About 60 words for each You'll like this, 30 for each Maybe, one line for the rest.
 - Leave out empty groups.
-- No scores or percentages.
 - Every book on the list appears once, or is counted as not evaluated with the reason. Check that the numbers add up before you send it.
-- For a single book, give the verdict and the reasons, and skip the groups.
+- For a single book, give the verdict and one card.
 
-End by saying they can save any for later or mark any not interested.
+If they have a Booktender page, put the evaluated list on it with the keep-my-list skill and link it above the cards. With more than about ten books, offer to make a page if they have none, because it is much easier to act on there.
 
 ## 6. Remember what they decide
 
-Follow "Remember what they decide" in `../find-my-next-book/SKILL.md`. Use `--need` for the list's name, such as `--need "from: Spring staff picks"`.
+Use the keep-my-list skill to record it, with `--need` for the list's name, such as `--need "from: Spring staff picks"`.
 
 Save nothing they didn't decide on. A verdict is your opinion, so a **Probably not** is never recorded as "not interested".
 

@@ -1,0 +1,119 @@
+{
+  "kind": "picks",
+  "request": "Something funny and kind about people who are good at their jobs",
+  "intro": "Start with Business as Usual. It has the letters of 84, Charing Cross Road and the working days of All Creatures Great and Small.",
+  "made": "2026-12-22",
+  "books": [
+    {
+      "title": "Business as Usual",
+      "author": "Jane Oliver and Ann Stafford",
+      "meta": "1933, reissued by Handheld Press",
+      "about": "A young woman gives herself a year to earn her own living in London, and writes home about it. She starts in the book department of a big store and works her way through its paperwork, politics and lending library.",
+      "fit": "You read Gaudy Night for “the work and the talk”. This is both, in letters, from someone who gets better at her job while making fun of it. Like Miss Pettigrew, she walks through a door and nobody turns it into a lesson.",
+      "lenses": [
+        "Good at their work",
+        "A day that opens a door",
+        "Small life, sharp eye"
+      ],
+      "risks": "One reviewer found her rise a little unrealistic. Poverty and the shame around an illegitimate child appear in the background. I couldn't confirm that new copies are easy to find.",
+      "links": [
+        {
+          "label": "Stuck in a Book",
+          "url": "https://www.stuckinabook.com/tag/oliverj/"
+        },
+        {
+          "label": "Dear Author",
+          "url": "https://dearauthor.com/book-reviews/overall-a-reviews/a-minus-reviews/review-business-as-usual-by-jane-oliver/"
+        }
+      ]
+    },
+    {
+      "title": "Making Things Work",
+      "author": "Nancy Hiller",
+      "meta": "Lost Art Press",
+      "about": "Short, true and often very funny stories from a cabinetmaker who mostly runs her shop alone: difficult clients, tight budgets and awkward installations.",
+      "fit": "You said you'd go anywhere with someone who is good at something and doesn't brag about it. She has decades of skill, and spends most of the book telling you what went wrong.",
+      "lenses": [
+        "Good at their work",
+        "Small life, sharp eye"
+      ],
+      "risks": "These are separate essays, so nothing builds. Money worries run through them, and the humor can be bawdy.",
+      "links": [
+        {
+          "label": "Wood News",
+          "url": "https://info.highlandwoodworking.com/woodworking_books/making-things-work-tales-from-a-cabinetmakers-life-book-review.html"
+        },
+        {
+          "label": "American Craft",
+          "url": "https://craftcouncil.org/magazine/article/unvarnished-truth"
+        }
+      ]
+    },
+    {
+      "title": "Marzahn, Mon Amour",
+      "author": "Katja Oskamp",
+      "meta": "2022, 141 pages, translated by Jo Heinrich",
+      "about": "A writer retrains as a chiropodist on a Berlin housing estate. Each chapter is one client, told while she works on their feet.",
+      "fit": "This is James Herriot with feet instead of cows. She pays close attention to people nobody else looks at, and the care is in how well she does the job. She never says so.",
+      "lenses": [
+        "Good at their work",
+        "Small life, sharp eye"
+      ],
+      "risks": "It is a set of portraits without much momentum. Illness and old age are on most pages.",
+      "links": [
+        {
+          "label": "A Book for Ants",
+          "url": "https://abookforants.substack.com/p/marzahn-mon-amour-by-katja-oskamp"
+        },
+        {
+          "label": "Lunate",
+          "url": "https://lunate.co.uk/reviews/marzahn-mon-amour-by-katja-oskamp-tr-jo-heinrich"
+        }
+      ]
+    },
+    {
+      "title": "There's No Such Thing as an Easy Job",
+      "author": "Kikuko Tsumura",
+      "meta": "translated by Polly Barton",
+      "about": "After burning out, a woman asks for the easiest job available. She gets five in a row, from watching surveillance tapes to writing trivia for cracker packets, and can't help taking each one seriously.",
+      "fit": "Its joke is one you already love: she tries not to care about her work and is hopeless at not caring. The voice is as dry as Excellent Women.",
+      "lenses": [
+        "Good at their work",
+        "Small life, sharp eye"
+      ],
+      "risks": "One reviewer found the ending conventional. It deals with burnout, and one job involves a manipulative cult.",
+      "links": [
+        {
+          "label": "Asian Review of Books",
+          "url": "https://asianreviewofbooks.com/content/theres-no-such-thing-as-an-easy-job-by-tsumura-kikuko/"
+        },
+        {
+          "label": "Readings",
+          "url": "https://www.readings.com.au/review/theres-no-such-thing-as-an-easy-job-by-kikuko-tsumura"
+        }
+      ]
+    },
+    {
+      "title": "A Factotum in the Book Trade",
+      "author": "Marius Kociejowski",
+      "meta": "2022, 347 pages, Biblioasis",
+      "about": "A droll memoir of a working life in London's antiquarian bookshops, full of dealers, collectors and eccentrics.",
+      "fit": "84, Charing Cross Road, told from behind the counter. He knows his trade completely and is more interested in the odd people it attracts.",
+      "lenses": [
+        "Good at their work",
+        "Small life, sharp eye"
+      ],
+      "risks": "This is the riskiest of the five. One reviewer called it “a marvellous but maddening mix”: loosely built, opinionated, and sometimes harsh about other people.",
+      "links": [
+        {
+          "label": "Foreword",
+          "url": "https://www.forewordreviews.com/reviews/a-factotum-in-the-book-trade"
+        },
+        {
+          "label": "Martin Edwards",
+          "url": "https://doyouwriteunderyourownname.blogspot.com/2022/12/a-factotum-in-book-trade-review.html"
+        }
+      ]
+    }
+  ]
+}
